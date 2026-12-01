@@ -1,0 +1,59 @@
+minikube start --cpus=2 --memory=4096
+minikube status
+minikube addons enable dashboard
+minikube dashboard
+mkdir Program-10
+cd Program-10
+
+nano deployment.yaml
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+  labels:
+    app: nginx
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:latest
+          ports:
+            - containerPort: 80
+
+nano service.yaml
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-service
+spec:
+  selector:
+    app: nginx
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+  type: NodePort
+
+kubectl apply -f deployment.yaml
+kubectl apply -f service.yaml
+kubectl get pods
+kubectl get nodes
+kubectl get svc
+kubectl get pods
+kubectl logs <pod-name> for example for pods onlu kubectl logs nginx-deployment-xxxxxxxxxx-xxxxx
+kubectl describe pod <pod-name>
+minikube service nginx-service
+
+
+
+kubectl apply -f deployment.yaml
